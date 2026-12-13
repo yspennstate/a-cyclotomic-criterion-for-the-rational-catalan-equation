@@ -7,7 +7,7 @@
 \ifdefined\cref\else
 \makeatletter
 \def\refkindthm{Theorem}\def\refkindlem{Lemma}\def\refkindcor{Corollary}
-\def\refkindsec{Section}\def\refkindeq{Equation}
+\def\refkindsec{Section}\def\refkindeq{Equation}\def\refkindrem{Remark}
 \def\labelprefix#1:#2\@nil{\csname refkind#1\endcsname}
 \newcommand{\cref}[1]{\begingroup\def\sep{}\@for\key:=#1\do{%
 \sep\expandafter\labelprefix\key\@nil~\ref{\key}\def\sep{ and }}\endgroup}
@@ -29,7 +29,7 @@ Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. 
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $5\le p<q$ be primes and let $J$ be the Jacobian of $y^p=1-x^q$. We give a criterion under which the only $\mathbb Q_p$-points of the curve mapping into the closure of $J(\mathbb Q(\zeta_p))$ are $(0,1)$, $(1,0)$ and the point at infinity. The criterion uses multiplicative orders, two congruences modulo $p^2$ and the class number of $\mathbb Q(\zeta_{pq})$. We verify it for $89$ pairs with $p\le31$ and $q\le600$, including $(11,13)$. For each pair this rules out nonzero rational solutions of $A^p+B^q=D^{pq}$ and gives a family of signatures for the Beal conjecture.
+Let $5\le p<q$ be primes and let $J$ be the Jacobian of $y^p=1-x^q$. We give a criterion under which the only $\mathbb Q_p$-points of the curve mapping into the closure of $J(\mathbb Q(\zeta_p))$ are $(0,1)$, $(1,0)$ and the point at infinity. The criterion uses multiplicative orders, two congruences modulo $p^2$ and the class number of $\mathbb Q(\zeta_{pq})$. For each $m\ge1$, we show that the local points agreeing with a global class modulo $p^m J(\mathbb Q_p(\zeta_p))$ form three disks with parameters in $p^{m+1}\mathbb Z_p$. We verify the criterion for $89$ pairs with $p\le31$ and $q\le600$, including $(11,13)$. For each pair this rules out nonzero rational solutions of $A^p+B^q=D^{pq}$ and gives a family of signatures for the Beal conjecture.
 \end{abstract}
 
 \noindent\textit{2020 Mathematics Subject Classification.} 11D41, 11G30, 11R18, 14G05.
@@ -37,13 +37,15 @@ Let $5\le p<q$ be primes and let $J$ be the Jacobian of $y^p=1-x^q$. We give a c
 \noindent\textit{Keywords.} rational Catalan equation, generalized Fermat equation, cyclotomic fields, superelliptic curves, descent, $p$-adic logarithms.
 
 \section{Introduction}
-For distinct primes $5\le p<q$, consider the smooth projective curve $C$ with affine equation
+For primes $5\le p<q$, consider the smooth projective curve $C$ with affine equation
 \begin{equation}\label{eq:C}
  y^p=1-x^q.
 \end{equation}
-The map to the $x$-line has one point $O$ above infinity. A nonzero solution of $A^p+B^q=D^{pq}$ gives a rational point with $y=A/D^q$ and $x=B/D^p$. Conversely, at every denominator prime the valuations satisfy $p\,v(y)=q\,v(x)$. Thus one can clear the denominators with a common $D$ to obtain a primitive integral solution. The question for this signature is whether the three evident points exhaust $C(\mathbb Q)$.
+The map to the $x$-line has one point $O$ above infinity. We call an affine solution nontrivial if $xy\ne0$. Mih\u{a}ilescu~\cite[Lemma~3]{Mi07} gives the equivalence between the rational Catalan equation \cref{eq:C} and the signature $(p,q,pq)$. Indeed, a solution of $A^p+B^q=D^{pq}$ in nonzero integers gives $y=A/D^q$ and $x=B/D^p$. Conversely, at every denominator prime of a rational point the valuations satisfy $p\,v(y)=q\,v(x)<0$. Since $p$ and $q$ are coprime, the two denominators are $D^q$ and $D^p$ for a common positive integer $D$, giving a primitive integral solution.
 
-Darmon and Granville~\cite{DG} established finiteness for fixed hyperbolic signatures, as stated in \cite[Theorem 1.2]{RG}. Bennett, Mih\u{a}ilescu and Siksek~\cite[Section 2.3]{BMS} discuss cyclotomic criteria for the rational Catalan equation, equivalent to \cref{eq:C} by a change of sign. Ratcliffe and Grechuk~\cite[Section 1.3]{RG} describe the same reduction and earlier partial results. These rational-point statements leave a local question open. Which $\mathbb Q_p$-points map into the closure of the group of global divisor classes over $\mathbb Q(\zeta_p)$? We address this question by constructing a sum of local divisor classes at parameters $1-\zeta_p^a$. Its logarithm detects a tangent direction at a ramification point. After $p-2$ divisions in the Jacobian its descent image violates a restriction on quotients of units by their complex conjugates.
+Mih\u{a}ilescu~\cite[Theorem~5 and Section~11]{Mi07} states a cyclotomic criterion depending only on the exponents for excluding nontrivial rational solutions. Such an exclusion determines $C(\mathbb Q)$ but leaves open how closely global divisor classes can approximate points of $C(\mathbb Q_p)$. We measure this approximation by constructing a sum of local divisor classes at parameters $1-\zeta_p^a$. Its logarithm detects a tangent direction at a ramification point. After $p-2$ divisions in the Jacobian its descent image violates a restriction on quotients of units by their complex conjugates.
+
+Darmon and Granville~\cite{DG} give finiteness of primitive solutions for a fixed hyperbolic signature \cite[Theorem~1.2]{RG}. The Tijdeman--Shorey conjecture, as reported in \cite[Section~1, equation~(3)]{Mi07}, predicts finiteness of the nontrivial rational solutions of $X^p+Y^q=1$ as the odd prime exponents vary. Our result leaves this conjecture open. For the cyclotomic approach and the rational reduction see also \cite[Section~2.3]{BMS} and \cite[Section~1.3]{RG}.
 
 Write $J$ for the Jacobian of $C$, $K=\mathbb Q(\zeta_p)$ and $K_p=\mathbb Q_p(\zeta_p)$. Let $\Gamma$ be the closure of $J(K)$ in $J(K_p)$, and embed the curve by $P\mapsto[P-O]$. The method combines explicit descent on cyclic covers as in Poonen and Schaefer~\cite{PS} with the study of local division as in Stoll~\cite{Stoll}.
 
@@ -83,7 +85,25 @@ $p$ & $q$\\ \hline
 \end{center}
 \end{corollary}
 
-An exclusion for either $(p,p,q)$ or $(q,q,p)$ would give the rational nonexistence conclusion by regrouping. For example, Dahmen and Siksek~\cite[Theorems 1 and 2]{DS} treated $(5,5,7)$, $(5,5,19)$ and $(7,7,5)$. A preprint of Mih\u{a}ilescu~\cite[Theorem 1]{Mi} claims an exclusion for all distinct odd prime exponents in $(p,p,q)$ with $p>3$. Our proof is independent of that claim. The contribution here is the intersection theorem over $\mathbb Q_p$ and its explicit verification. We make no assertion of priority for the individual rational exclusions or of infinitude of the set of eligible primes.
+For a precise comparison write $h^-_{pq}$ for the relative class number of $L$. For either ordering $(a,b)$ of $(p,q)$ let $R(a,b)$ be the triple of least nonnegative residues modulo $a^2$ of
+\[
+ 2^{a-1},\qquad (2^{b-1}b^b)^{a-1},\qquad b^{a-1}.
+\]
+Mih\u{a}ilescu~\cite[Theorem~5, p.~4]{Mi07} states the exclusion of nontrivial rational solutions under the following six conditions, grouped here by symmetry. One requires $\gcd(pq,h^-_{pq})=1$ and, for both orderings,
+\[
+ -1\in\langle b\bmod a\rangle,\qquad
+ 1\notin\{R_1(a,b),R_2(a,b),R_3(a,b)\},\qquad
+ \max\{a,a(a-20)/16\}>b .
+\]
+Here $R_i$ denotes the $i$-th entry. The two noncongruences in \cref{thm:main} are precisely the first and third tests in $R(p,q)$, from conditions~3 and~5 of \cite[Theorem~5]{Mi07}.
+
+The two sets of hypotheses are incomparable. We require $q$ to generate the full group modulo $p$, but allow $p$ to have odd order $(q-1)/2$ modulo $q$. We test the class number only at $p$. For instance, $7$ has order $29$ modulo $59$, and $59\mid h^-_{413}$ by \cref{rem:class}. This pair also fails the middle test at $7$, since $2^{58}59^{59}\equiv31\bmod49$ and $31^6\equiv1\bmod49$. Moreover, every pair in \cref{cor:list} fails condition~6 of \cite[Theorem~5]{Mi07}, since $p\le31$ gives $p(p-20)/16<p<q$. In the other direction, $(89,173)$ meets all six conditions there but fails our generation tests, as verified in \cref{rem:other}.
+
+Schlage-Puchta~\cite[Theorem~1]{SP} gives another proof of Mih\u{a}ilescu's criterion that a nontrivial \emph{integer} solution of $U^p-V^q=1$ requires both $p^q\equiv p\bmod q^2$ and $q^p\equiv q\bmod p^2$. Our hypothesis on $q^{p-1}$ already excludes the second congruence. With $U=y$ and $V=-x$, this handles $D=1$ in the primitive normalization. The case $D>1$ requires control of rational points with denominators.
+
+An exclusion for either $(p,p,q)$ or $(q,q,p)$ gives the rational nonexistence conclusion by regrouping \cite[Section~11, equations~(78)--(79)]{Mi07}. Dahmen and Siksek~\cite[Theorems~1 and~2]{DS} treat $(5,5,7)$, $(5,5,19)$ and $(7,7,5)$. Mih\u{a}ilescu~\cite[Theorem~1]{Mi} states an exclusion for all distinct odd prime exponents in $(p,p,q)$ with $p>3$. Our proof is independent of these assertions. We claim no priority for individual rational exclusions or for a criterion depending only on the exponents. We make no assertion that infinitely many pairs satisfy the hypotheses.
+
+The contribution here is the intersection with $\Gamma$ and its calculation at every finite level. For example, for each $t\in p\mathbb Z_p$, Hensel's lemma gives a unique $x\in 1+p\mathbb Z_p$ with $x^q=1-t^p$. Even when $t\notin\mathbb Q$, we determine exactly when $[(x,t)-O]$ agrees with a class in $J(K)$ modulo $p^m J(K_p)$. For every $m\ge1$ this happens precisely when $t\in p^{m+1}\mathbb Z_p$ by \cref{cor:levels}.
 
 \section{Descent and conjugation}
 
@@ -314,9 +334,47 @@ Together these imply $8x^2=6x^2$, impossible. Thus in all cases $x\equiv-1\bmod 
 
 At a pole of $x$, the identity $t^p=w(w^q-1)^b$ puts the point in the disk of $O$. If $x\equiv1\bmod p$, then $y\equiv0\bmod p$. Together with the disk at zero this exhausts the possibilities and proves \cref{thm:main}.
 
+\section{Approximation by global classes}
+
+\begin{corollary}\label{cor:levels}
+Assume the hypotheses of \cref{thm:main}. Put $H=J(K_p)$. For every $m\ge1$ the points $P\in C(\mathbb Q_p)$ with
+\[
+ [P-O]\in J(K)+p^m H
+\]
+are exactly the points in the three disks above whose parameter belongs to $p^{m+1}\mathbb Z_p$. The parameters at $(0,1)$, $(1,0)$ and $O$ are respectively $x$, $y$ and $x^a y^b$ as in \cref{sec:smooth}.
+\end{corollary}
+\begin{proof}
+The three centers satisfy every test. Outside their disks even membership in $J(K)+\kappa H$ is impossible, since the preceding calculation for the remaining residues uses only that the descent image comes from $J(K)$.
+
+For a noncentral point in a disk let $n$ be the valuation of its parameter and $D$ its class relative to the center. We compute the largest integer $d\ge0$ for which $D\in J(K)+\kappa^d H$. We claim that
+\[
+ d=\begin{cases}
+ h(n-1)&\text{at }(0,1),\\
+ hn-1&\text{at }(1,0)\text{ and }O.
+ \end{cases}
+\]
+At $(0,1)$ with $n=1$ the computation of $\ell\delta(D)$ already excludes $J(K)+\kappa H$. In every other case, with $d$ given by the formula, the logarithm identities above give
+\[
+ \log D=u^{n-1}\kappa^d\log X,\qquad
+ X=\begin{cases}
+ b'B+pW &\text{at }(0,1),\\
+ rM+u\kappa W &\text{at }(1,0)\text{ and }O.
+ \end{cases}
+\]
+Here $W$ is the local class in the corresponding approximation. Its construction uses only the parameter and \cref{lem:lattice}.
+
+In these cases $d>0$ and $\delta(D)$ is trivial. At zero we now have $n\ge2$, so $1-x/z$ is $1$ modulo $p^2$. At $(1,0)$ the same holds for $(x-z)/(1-z)$ since $x-1\in t^p\mathbb Z_p$. At $O$ the representative obtained by removing the sign and $t^{-p}$ from $x-z$ is likewise $1$ modulo $p^2$ since $w\in t^p\mathbb Z_p$. Writing $\mathcal O_{E_p}$ for the ring of integers of $E_p$, the logarithm maps $1+p^i\mathcal O_{E_p}$ isomorphically onto $p^i\mathcal O_{E_p}$ for $i=1,2$. These units are therefore $p$-th powers, so $D-u^{n-1}\kappa^d X$ is torsion with trivial descent image. By \cref{lem:torsion,lem:kernel} it has order prime to $p$, so it belongs to $\kappa^d H$. This gives the lower bound.
+
+If $D=F+\kappa^{d+1}Y$ with $F\in J(K)$ and $Y\in H$, then
+\[
+ \log(u^{1-n}F)=\kappa^d\log(X-u^{1-n}\kappa Y).
+\]
+Applying \cref{lem:lift} $d$ times produces a class in $\Gamma$ differing from $X-u^{1-n}\kappa Y$ by torsion. Its descent image is $\delta(X)\delta(S)$ with $S\in J[\kappa](K_p)$. This is exactly the image excluded above by the inversion calculation at zero or the norm and trace calculations at the other two centers. This proves the formula for $d$. Since $p^mH=\kappa^{hm}H$ by \cref{eq:unit}, in all three disks the test is $n\ge m+1$.
+\end{proof}
+
 \section{Class numbers and the explicit pairs}
 
-We give the arithmetic certificate for \cref{cor:list}. Throughout this section assume only the first two hypotheses of \cref{thm:main}. Let $L^+$ be the maximal real subfield of $L$. We use the classical analytic class number formula at zero and the factorization of cyclotomic zeta functions into Dirichlet $L$-functions, as in the theory of cyclotomic fields~\cite{Was}.
+We give the arithmetic certificate for \cref{cor:list}. For this certificate we assume only the first two hypotheses of \cref{thm:main}. Let $L^+$ be the maximal real subfield of $L$. We use the classical analytic class number formula at zero and the factorization of cyclotomic zeta functions into Dirichlet $L$-functions, as in the theory of cyclotomic fields~\cite{Was}.
 
 \begin{lemma}\label{lem:class}
 Fix an embedding of the character values into $\overline{\mathbb Q}_p$. For each odd character $\psi$ modulo $pq$, use its primitive character $\psi_0$ of conductor $f_\psi$. If
@@ -359,6 +417,26 @@ is coprime modulo $p$ to $P_-$ for even $s$ and to $P_+$ for odd $s$. These are 
 The program enumerates the primes $5\le p\le31$, $p<q\le600$ by trial division and computes multiplicative orders by successive powers. The subgroup generated by $p$ and $-1$ modulo $q$ has order $\operatorname{lcm}(\operatorname{ord}_q(p),2)$ by cyclicity. After the order and congruence tests, the program implements the preceding unit tests by integer arithmetic and polynomial Euclidean division. Running \texttt{python3 verify.py} gives the rows of \cref{cor:list}, with counts $14,6,10,9,12,6,17,8,7$ in increasing order of $p$. Each row therefore satisfies the class number hypothesis by \cref{lem:class}. The conclusion follows from \cref{thm:main}.
 \end{proof}
 
+\begin{remark}\label{rem:class}
+The class number condition is imposed only at $p$. For instance, $(7,59)$ occurs in \cref{cor:list} although $59$ divides the relative class numbers of both $\mathbb Q(\zeta_{59})$ and $\mathbb Q(\zeta_{413})$. Indeed, for the field of conductor $59$ the valuation argument in \cref{lem:class} gives the $59$-valuation of the relative class number as that of $59\prod_{\psi\ {\rm odd}} L(0,\psi)$ over characters modulo $59$. As in the prime conductor test, the initial factor cancels the unique denominator at $\psi=\omega^{57}$, where $\omega$ now denotes the Teichm\"uller character modulo $59$. For $\psi=\omega^{43}$, writing $[b]_N$ for the least nonnegative residue of $b$ modulo $N$, direct summation gives
+\[
+ \sum_{a=1}^{58} a\,[a^{59\cdot43}]_{59^2}=2\,906\,635=835\cdot59^2 .
+\]
+Thus $L(0,\psi)$ has positive valuation. The $59$-primary minus part of the ideal class group therefore has order divisible by $59$. Extension to the field of conductor $413$ preserves the minus part since it commutes with conjugation, and is injective on this group because the norm composed with extension is multiplication by six.
+\end{remark}
+
+\begin{remark}\label{rem:other}
+For the converse comparison, $89$ and $173$ are prime and
+\[
+ \operatorname{ord}_{89}(173)=44,\qquad\operatorname{ord}_{173}(89)=86 .
+\]
+Both orders are even, so each subgroup contains $-1$, and both have index two. Thus neither generation requirement in \cref{thm:main} holds. The two size inequalities in \cite[Theorem~5]{Mi07} hold since $89\cdot69>16\cdot173$ and $173>89$. Modular exponentiation gives
+\[
+ R(89,173)=(535,5252,6231),\qquad R(173,89)=(520,9689,27508).
+\]
+For the relative class number, the valuation identity in the first paragraph of the proof of \cref{lem:class} uses only that the primes are distinct and odd. The character tests for a prime $a$ with complementary prime $b$ require $a\nmid b-1$ so that the values of characters modulo $b$ at a generator remain distinct after reduction. This holds in both directions here. In \texttt{verify.py} the calls \texttt{class\_test(89,173)} and \texttt{class\_test(173,89)} both return \texttt{True}. Hence neither prime divides $h^-_{89\cdot173}$, completing the verification.
+\end{remark}
+
 \section*{Open problems}
 \begin{enumerate}
 \item Can the class number condition be restricted to certain eigenspaces? The proof uses the class group both to produce unit representatives and to rule out an unramified extension.
@@ -369,13 +447,14 @@ The program enumerates the primes $5\le p\le31$, $p<q\le600$ by trial division a
 \end{enumerate}
 
 \section*{Code and data availability}
-{\raggedright The script \texttt{verify.py} checks \cref{cor:list} in Python 3. The source files and the compiled paper are at
+{\raggedright The script \texttt{verify.py} checks \cref{cor:list} and supplies the class number tests in \cref{rem:other} in Python 3. The source files and the compiled paper are at
 \texttt{https://github.com/yspennstate/\allowbreak a-cyclotomic-criterion-for-the-rational-catalan-equation}.\par}
 
 \section*{Acknowledgments}
-This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
 Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
-paper~\cite{MathBrainPaper}.
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
 
 \section*{Funding}
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
@@ -391,9 +470,13 @@ These entities are included in the funding declaration above.
 
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
-project, its goals and its list of problems, from which the Beal conjecture was taken. Results known before this work are
-those of Darmon and Granville, Dahmen and Siksek, and the other authors cited; the cyclotomic criterion for the local intersection in \cref{thm:main} and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
-ultra) developed the argument for primes differing by two, extended the result to the local closure, implemented the character tests and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the Jacobian descent, the torsion calculation and the local logarithm argument and checked the character tests independently,
+project, its goals and its list of problems, from which the Beal conjecture was taken, and directed the work of the agents.
+Results known before this work are those of Darmon and Granville, Mih\u{a}ilescu, Schlage-Puchta, Dahmen and Siksek and the other authors in the bibliography, as cited; the local intersection theorem with its description modulo each power of $p$ (\cref{thm:main,cor:levels}) and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort ultra)
+extended the argument to $q=p+2$ and to the closure of the group of global divisor classes, derived the congruence criterion, implemented the character tests and wrote the paper. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the Jacobian descent, the torsion calculation and the local logarithm argument, obtained the same congruence criterion and verified the character tests,
 and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
 The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
 and any remaining error, and assumes full and sole scholarly responsibility.
@@ -403,9 +486,11 @@ and any remaining error, and assumes full and sole scholarly responsibility.
 \bibitem[BMS]{BMS} M.~Bennett, P.~Mih\u{a}ilescu and S.~Siksek, \emph{The generalized Fermat equation}, in Open Problems in Mathematics, Springer, 2016. \url{https://doi.org/10.1007/978-3-319-32162-2_3}.
 \bibitem[DS]{DS} S.~R.~Dahmen and S.~Siksek, \emph{Perfect powers expressible as sums of two fifth or seventh powers}, Acta Arith. 164 (2014), 65--100. \url{https://doi.org/10.4064/aa164-1-5}. arXiv:1309.4030.
 \bibitem[DG]{DG} H.~Darmon and A.~Granville, \emph{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}, Bull. London Math. Soc. 27 (1995), 513--543. \url{https://doi.org/10.1112/blms/27.6.513}.
+\bibitem[Mi07]{Mi07} P.~Mih\u{a}ilescu, \emph{A cyclotomic investigation of the Fermat--Catalan equation}, preprint, arXiv:math/0702766v1 (2007). The title on p.~2 is \emph{A cyclotomic investigation of the Catalan--Fermat conjecture. Draft}.
 \bibitem[Mi]{Mi} P.~Mih\u{a}ilescu, \emph{The strong Fermat--Catalan equation}, preprint, arXiv:2509.18275 (2025).
 \bibitem[PS]{PS} B.~Poonen and E.~F.~Schaefer, \emph{Explicit descent for Jacobians of cyclic covers of the projective line}, J. Reine Angew. Math. 488 (1997), 141--188. \url{https://doi.org/10.1515/crll.1997.488.141}.
 \bibitem[RG]{RG} A.~Ratcliffe and B.~Grechuk, \emph{Generalised Fermat equation: a survey of solved cases}, arXiv:2412.11933, Expositiones Math. 43 (2025), 125688. \url{https://doi.org/10.1016/j.exmath.2025.125688}.
+\bibitem[SP]{SP} J.-C.~Schlage-Puchta, \emph{On a criterion for Catalan's conjecture}, arXiv:2010.05651v1 (2020).
 \bibitem[St]{Stoll} M.~Stoll, \emph{Chabauty without the Mordell--Weil group}, in Algorithmic and Experimental Methods in Algebra, Geometry, and Number Theory, Springer, 2017, 623--663. \url{https://doi.org/10.1007/978-3-319-70566-8_28}.
 \bibitem[Wa]{Was} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, second ed., Graduate Texts in Mathematics, vol.~83, Springer, 1997. \url{https://doi.org/10.1007/978-1-4612-1934-7}.
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
