@@ -8,4 +8,4 @@ Let 5le p<q be primes and let J be the Jacobian of y^p=1-x^q. We give a criterio
 
 Paper: [a-cyclotomic-criterion-for-the-rational-catalan-equation.pdf](a-cyclotomic-criterion-for-the-rational-catalan-equation.pdf)
 
-DOI: [10.5281/zenodo.25154110](https://doi.org/10.5281/zenodo.25154110)
+DOI: [10.5281/zenodo.25154108](https://doi.org/10.5281/zenodo.25154108)
